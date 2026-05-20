@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { PdlDataService } from '../../services/pdl-data.service';
 import { ToastService } from '../../services/toast.service';
-import { LoanRequest } from '../../models/pdl.models';
+import { LoanRequest, RequestStatus } from '../../models/pdl.models';
 
 @Component({
   selector: 'app-requests',
@@ -85,20 +86,20 @@ import { LoanRequest } from '../../models/pdl.models';
               <div class="detail-item"><div class="dl">Repayment Date</div><div class="dv">2025-07-01 (Salary Day)</div></div>
             </div>
             <div class="divider"></div>
-            <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text2)">RISK INDICATORS</div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-                  <span style="font-size:12px;color:var(--text3)">Limit Utilization</span>
-                  <span style="font-size:12px;font-family:var(--mono);color:var(--accent2)">{{ utilPct() }}%</span>
-                </div>
-                <div class="risk-bar"><div class="risk-bar-fill" [style.width]="utilPct()+'%'" style="background:var(--accent)"></div></div>
-              </div>
-              <div class="risk-row"><span>Overall Risk Rating</span><span [style.color]="riskColor()" style="font-weight:600">{{ riskScore() }}</span></div>
-              <div class="risk-row"><span>Previous Defaults</span><span style="color:#059669;font-weight:600">0 (None)</span></div>
-              <div class="risk-row"><span>Total Previous Advances</span><span style="font-weight:600">{{ prevAdvances().length }}</span></div>
-            </div>
-            <div class="divider"></div>
+<!--            <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(&#45;&#45;text2)">RISK INDICATORS</div>-->
+<!--            <div style="display:flex;flex-direction:column;gap:10px">-->
+<!--              <div>-->
+<!--                <div style="display:flex;justify-content:space-between;margin-bottom:4px">-->
+<!--                  <span style="font-size:12px;color:var(&#45;&#45;text3)">Limit Utilization</span>-->
+<!--                  <span style="font-size:12px;font-family:var(&#45;&#45;mono);color:var(&#45;&#45;accent2)">{{ utilPct() }}%</span>-->
+<!--                </div>-->
+<!--                <div class="risk-bar"><div class="risk-bar-fill" [style.width]="utilPct()+'%'" style="background:var(&#45;&#45;accent)"></div></div>-->
+<!--              </div>-->
+<!--              <div class="risk-row"><span>Overall Risk Rating</span><span [style.color]="riskColor()" style="font-weight:600">{{ riskScore() }}</span></div>-->
+<!--              <div class="risk-row"><span>Previous Defaults</span><span style="color:#059669;font-weight:600">0 (None)</span></div>-->
+<!--              <div class="risk-row"><span>Total Previous Advances</span><span style="font-weight:600">{{ prevAdvances().length }}</span></div>-->
+<!--            </div>-->
+<!--            <div class="divider"></div>-->
             <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text2)">PREVIOUS ADVANCES</div>
             <div class="table-wrap">
               <table>
@@ -136,12 +137,24 @@ import { LoanRequest } from '../../models/pdl.models';
 export class RequestsComponent {
   data = inject(PdlDataService);
   toast = inject(ToastService);
+  private route = inject(ActivatedRoute);
   statusFilter = '';
   selectedReq: LoanRequest | null = null;
   remarks = '';
 
+  constructor() {
+    this.route.queryParamMap.subscribe(params => {
+      const status = params.get('status');
+      this.statusFilter = this.isRequestStatus(status) ? status : '';
+    });
+  }
+
   filteredRequests() {
     return this.data.requests().filter(r => !this.statusFilter || r.status === this.statusFilter);
+  }
+
+  private isRequestStatus(status: string | null): status is RequestStatus {
+    return status === 'Pending' || status === 'Approved' || status === 'Rejected' || status === 'Disbursed' || status === 'Repaid';
   }
 
   getBadgeClass(status: string) {

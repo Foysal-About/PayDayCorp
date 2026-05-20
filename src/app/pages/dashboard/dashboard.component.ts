@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { PdlDataService } from '../../services/pdl-data.service';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   template: `
     <div class="topbar">
       <div>
@@ -30,15 +32,26 @@ import { RouterLink } from '@angular/router';
         <div class="stat-card green">
           <div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <div class="stat-label">Total Disbursed</div>
-          <div class="stat-value mono">৳48.2L</div>
-          <div class="stat-sub">This month: ৳12.4L</div>
+          <select class="filter-select stat-filter" [(ngModel)]="disburseFilter">
+            <option value="7days">In 7 Days</option>
+            <option value="month">This Month</option>
+            <option value="custom">Custom</option>
+          </select>
+          @if (disburseFilter === 'custom') {
+            <div class="custom-range">
+              <input type="date" class="date-input" [(ngModel)]="customStart">
+              <input type="date" class="date-input" [(ngModel)]="customEnd">
+            </div>
+          }
+          <div class="stat-value mono">{{ totalDisbursedAmount }}</div>
+          <div class="stat-sub">{{ totalDisbursedSub }}</div>
         </div>
-        <div class="stat-card yellow">
+        <a class="stat-card stat-link yellow" routerLink="/requests" [queryParams]="{ status: 'Pending' }">
           <div class="stat-icon yellow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
           <div class="stat-label">Pending Approvals</div>
-          <div class="stat-value">3</div>
+          <div class="stat-value">{{ data.pendingCount() }}</div>
           <div class="stat-sub">Requires your action</div>
-        </div>
+        </a>
         <div class="stat-card red">
           <div class="stat-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
           <div class="stat-label">Outstanding Exposure</div>
@@ -103,9 +116,42 @@ import { RouterLink } from '@angular/router';
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
     .bar-fill { width: 100%; border-radius: 4px 4px 0 0; }
     .bar-label { font-size: 10px; font-family: var(--mono); }
+    .stat-filter { margin: 2px 0 10px; width: 150px; padding: 6px 10px; font-size: 12px; }
+    .custom-range { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 10px; max-width: 260px; }
+    .date-input {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 8px;
+      outline: none;
+      min-width: 0;
+    }
+    .date-input:focus { border-color: var(--accent); background: var(--surface); }
+    .stat-link { color: inherit; text-decoration: none; cursor: pointer; }
+    .stat-link:hover { border-color: rgba(180,83,9,0.35); transform: translateY(-1px); }
   `]
 })
 export class DashboardComponent {
+  data = inject(PdlDataService);
+  disburseFilter: '7days' | 'month' | 'custom' = 'month';
+  customStart = '2025-06-01';
+  customEnd = '2025-06-18';
+
+  get totalDisbursedAmount() {
+    if (this.disburseFilter === '7days') return '৳3.1L';
+    if (this.disburseFilter === 'custom') return '৳8.7L';
+    return '৳12.4L';
+  }
+
+  get totalDisbursedSub() {
+    if (this.disburseFilter === '7days') return 'Last 7 days disbursement';
+    if (this.disburseFilter === 'custom') return `${this.customStart} to ${this.customEnd}`;
+    return 'This month disbursement';
+  }
+
   deptBars = [
     { label: 'Engineering', pct: 72, color: '#2563eb', val: '৳3,82,000' },
     { label: 'Sales', pct: 55, color: '#7c3aed', val: '৳2,94,000' },

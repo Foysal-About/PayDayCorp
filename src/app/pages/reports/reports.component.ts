@@ -1,30 +1,58 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { PdlDataService } from '../../services/pdl-data.service';
 import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-reports',
   standalone: true,
+  imports: [FormsModule],
   template: `
     <div class="topbar">
       <div><div class="topbar-title">Reporting & Analytics</div><div class="topbar-sub">Salary advance exposure and performance metrics</div></div>
       <div class="topbar-actions">
-        <select class="filter-select"><option>June 2025</option><option>May 2025</option><option>April 2025</option></select>
         <button class="btn btn-ghost" (click)="toast.show('info','Exporting PDF...')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export PDF
         </button>
       </div>
     </div>
     <div class="content">
+      <div class="card report-filter-card">
+        <div class="filter-row report-filters">
+          <select class="filter-select" [(ngModel)]="periodType">
+            <option value="monthly">Monthly</option>
+            <option value="custom">Custom Date</option>
+          </select>
+
+          @if (periodType === 'monthly') {
+            <select class="filter-select" [(ngModel)]="selectedMonth">
+              <option value="2025-06">June 2025</option>
+              <option value="2025-05">May 2025</option>
+              <option value="2025-04">April 2025</option>
+            </select>
+          } @else {
+            <input class="form-input date-filter" type="date" [(ngModel)]="customStart">
+            <input class="form-input date-filter" type="date" [(ngModel)]="customEnd">
+          }
+
+          <select class="filter-select" [(ngModel)]="selectedDept">
+            <option value="">All Departments</option>
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
       <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
-        <div class="stat-card green"><div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="stat-label">Total Advances (Month)</div><div class="stat-value mono">৳12,40,000</div><div class="stat-sub">↑ 18% vs last month</div></div>
-        <div class="stat-card red"><div class="stat-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div class="stat-label">Outstanding Exposure</div><div class="stat-value mono">৳9,72,000</div><div class="stat-sub">18 employees · 0 defaults</div></div>
-        <div class="stat-card blue"><div class="stat-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-label">Recovery Rate</div><div class="stat-value">100%</div><div class="stat-sub">All repaid on salary day</div></div>
+        <div class="stat-card green"><div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="stat-label">Total Advances</div><div class="stat-value mono">৳{{ totalAdvances().toLocaleString() }}</div><div class="stat-sub">{{ periodLabel }} · {{ departmentLabel }}</div></div>
+        <div class="stat-card red"><div class="stat-icon red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div class="stat-label">Outstanding Exposure</div><div class="stat-value mono">৳{{ outstandingExposure().toLocaleString() }}</div><div class="stat-sub">{{ filteredEmployeeCount() }} employees · 0 defaults</div></div>
+        <div class="stat-card blue"><div class="stat-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-label">Recovery Rate</div><div class="stat-value">{{ recoveryRate() }}%</div><div class="stat-sub">Based on filtered requests</div></div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
         <div class="card">
-          <div class="card-header"><span class="card-title">Monthly Disbursement (BDT)</span><div class="tag-row"><span class="tag">Jan–Jun 2025</span></div></div>
+          <div class="card-header"><span class="card-title">Monthly Disbursement (BDT)</span><div class="tag-row"><span class="tag">{{ periodLabel }}</span><span class="tag">{{ departmentLabel }}</span></div></div>
           <div class="card-body" style="padding:20px 16px 12px">
             <svg viewBox="0 0 420 200" width="100%" style="overflow:visible">
               <defs><linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="0.2"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
@@ -98,16 +126,46 @@ import { ToastService } from '../../services/toast.service';
                   <td><span class="badge badge-green">100%</span></td>
                 </tr>
               }
+              @if (reportRows().length === 0) {
+                <tr><td colspan="8"><div class="empty-state"><div class="msg">No report data for selected filters</div></div></td></tr>
+              }
             </tbody>
           </table>
         </div>
       </div>
     </div>
-  `
+  `,
+  styles: [`
+    .report-filter-card { padding: 16px 18px; margin-bottom: 18px; }
+    .report-filters { gap: 12px; }
+    .date-filter { width: 170px; padding: 8px 12px; font-family: var(--mono); }
+  `]
 })
 export class ReportsComponent {
   data = inject(PdlDataService);
   toast = inject(ToastService);
+  periodType: 'monthly' | 'custom' = 'monthly';
+  selectedMonth = '2025-06';
+  customStart = '2025-05-01';
+  customEnd = '2025-06-18';
+  selectedDept = '';
+
+  get departments() {
+    return [...new Set(this.data.employees().map(e => e.dept))].sort();
+  }
+
+  get periodLabel() {
+    if (this.periodType === 'custom') return `${this.customStart} to ${this.customEnd}`;
+    return {
+      '2025-06': 'June 2025',
+      '2025-05': 'May 2025',
+      '2025-04': 'April 2025',
+    }[this.selectedMonth] || this.selectedMonth;
+  }
+
+  get departmentLabel() {
+    return this.selectedDept || 'All Departments';
+  }
 
   chartPoints = [
     { x: 110, y: 132, label: '6.2L', month: 'Jan', active: false },
@@ -126,15 +184,47 @@ export class ReportsComponent {
     { color: '#dc2626', label: 'Rejected', count: 14, pct: '10%' },
   ];
 
-  reportRows = computed(() => {
+  filteredRequests() {
+    return this.data.requests().filter(r => {
+      const inDepartment = !this.selectedDept || r.dept === this.selectedDept;
+      const inPeriod = this.periodType === 'monthly'
+        ? r.date.startsWith(this.selectedMonth)
+        : r.date >= this.customStart && r.date <= this.customEnd;
+
+      return inDepartment && inPeriod;
+    });
+  }
+
+  totalAdvances() {
+    return this.filteredRequests().reduce((sum, r) => sum + r.amount, 0);
+  }
+
+  outstandingExposure() {
+    return this.filteredRequests()
+      .filter(r => r.status === 'Pending' || r.status === 'Disbursed')
+      .reduce((sum, r) => sum + r.amount, 0);
+  }
+
+  recoveryRate() {
+    const requests = this.filteredRequests();
+    if (requests.length === 0) return 0;
+    const closed = requests.filter(r => r.status === 'Repaid' || r.status === 'Rejected').length;
+    return Math.round((closed / requests.length) * 100);
+  }
+
+  filteredEmployeeCount() {
+    return this.data.employees().filter(e => !this.selectedDept || e.dept === this.selectedDept).length;
+  }
+
+  reportRows() {
     const borrowed = [60000, 33000, 90000, 15000, 0, 28000, 0, 50000];
     const outstanding = [24000, 18000, 32000, 0, 0, 0, 0, 0];
-    return this.data.employees().slice(0, 8).map((e, i) => ({
+    return this.data.employees().slice(0, 8).filter(e => !this.selectedDept || e.dept === this.selectedDept).map((e, i) => ({
       name: e.name, dept: e.dept, salary: e.salary,
       limit: this.data.getPdlLimit(e),
       borrowed: borrowed[i] || 0,
       outstanding: e.activeLoan ? (outstanding[i] || 0) : 0,
       lastAdvance: (borrowed[i] || 0) > 0 ? `2025-06-${10 + i}` : '—',
     }));
-  });
+  }
 }

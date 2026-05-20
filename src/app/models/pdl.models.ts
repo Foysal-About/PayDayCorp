@@ -1,3 +1,5 @@
+export type RequestStatus = 'Pending' | 'Approved' | 'Rejected' | 'Disbursed' | 'Repaid';
+
 export interface Employee {
   id: string;
   name: string;
@@ -20,7 +22,7 @@ export interface LoanRequest {
   limit: number;
   charge: number;
   date: string;
-  status: 'Pending' | 'Approved' | 'Rejected' | 'Disbursed' | 'Repaid';
+  status: RequestStatus;
 }
 
 export interface PreviousAdvance {
