@@ -1,0 +1,39 @@
+.failed-page { color: #07195f; }
+.notif { position: relative; display: inline-flex; color: #07195f; }
+.notif span { position: absolute; top: -9px; right: -10px; background: #ef1111; color: white; border-radius: 10px; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.user-name { color: #07195f; font-weight: 500; }
+.metric-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-bottom: 22px; }
+.metric-card { min-height: 112px; border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; background: var(--surface); }
+.metric-card span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.metric-card strong { display: block; font-size: 34px; line-height: 1; font-family: var(--mono); }
+.metric-card.blue { background: linear-gradient(135deg, #fff, #f4f8ff); color: #0053ff; }
+.metric-card.red { background: linear-gradient(135deg, #fff, #fff4f4); color: #ef1111; }
+.metric-card.orange { background: linear-gradient(135deg, #fff, #fff8ee); color: #ea6b00; }
+.metric-card.green { background: linear-gradient(135deg, #fff, #f1fff7); color: #078c43; }
+.metric-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(0,83,255,0.09); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.failed-table-card { padding: 18px; margin-bottom: 18px; }
+.filters { display: grid; grid-template-columns: 250px 320px 1fr 132px; gap: 18px; margin-bottom: 18px; }
+.date-select { width: 100%; }
+.search-input { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 0 14px; color: #34599d; }
+.search-input input { border: 0; outline: 0; width: 100%; padding: 11px 0; font: 13px var(--sans); color: var(--text); }
+.search-input input::placeholder { color: #8a9bc6; }
+th, td { color: #07195f; }
+.status-pill { display: inline-flex; min-width: 104px; justify-content: center; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.status-pill.under-review { background: #fff2e4; color: #ef6c00; }
+.status-pill.resolved { background: #e7f8ee; color: #078c43; }
+.status-pill.escalated { background: #ffe8eb; color: #ef1111; }
+.actions { display: flex; gap: 18px; align-items: center; }
+.actions button { border: 0; background: transparent; color: #34599d; cursor: pointer; font-size: 22px; line-height: 1; }
+.table-footer { display: flex; align-items: center; justify-content: space-between; padding: 16px 6px 0; color: #07195f; }
+.pagination { display: flex; align-items: center; gap: 10px; }
+.pagination button { width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 7px; background: white; color: #07195f; font-weight: 600; }
+.pagination button.active { background: #0053ff; color: white; border-color: #0053ff; }
+.info-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; min-height: 132px; }
+.info-card h3 { color: #0053ff; font-size: 15px; margin-bottom: 12px; }
+.info-card p { font-size: 13px; line-height: 1.55; color: #07195f; margin-bottom: 8px; }
+.info-card strong { display: inline-block; min-width: 92px; margin: 0 8px 0 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.orange-dot { background: #ff8a00; }
+.green-dot { background: #079d52; }
+.red-dot { background: #ef1111; }

@@ -1,0 +1,104 @@
+
+> paydaycorp@0.0.1 start
+> ng serve --host 127.0.0.1 --port 4200
+
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                        [2m | [22m [1mRaw size[22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m                    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                         [2m | [22m [36m28.84 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                       [2m | [22m [36m11.36 kB[39m[2m | [22m
+[32mchunk-TSSPMBGX.js[39m  [2m | [22m[2m-[22m                            [2m | [22m  [36m6.75 kB[39m[2m | [22m
+[32mchunk-VUJOFXKG.js[39m  [2m | [22m[2m-[22m                            [2m | [22m[36m938 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m                [2m | [22m[1m137.66 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                        [2m | [22m [1mRaw size[22m
+[32mchunk-BGMYC5E6.js[39m  [2m | [22m[2memployees-component[22m          [2m | [22m [36m36.81 kB[39m[2m | [22m
+[32mchunk-ZBXTNKIV.js[39m  [2m | [22m[2mrequests-component[22m           [2m | [22m [36m33.67 kB[39m[2m | [22m
+[32mchunk-S4QEUKJB.js[39m  [2m | [22m[2mreports-component[22m            [2m | [22m [36m29.92 kB[39m[2m | [22m
+[32mchunk-I2OCXJFE.js[39m  [2m | [22m[2mfailed-repayment-component[22m   [2m | [22m [36m29.88 kB[39m[2m | [22m
+[32mchunk-Q53KAOUO.js[39m  [2m | [22m[2mfailed-disbursement-component[22m[2m | [22m [36m29.64 kB[39m[2m | [22m
+[32mchunk-IM2TFHDX.js[39m  [2m | [22m[2mdashboard-component[22m          [2m | [22m [36m26.59 kB[39m[2m | [22m
+[32mchunk-VBXX57NY.js[39m  [2m | [22m[2msalary-component[22m             [2m | [22m [36m15.97 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.552 seconds]
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4200[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m29.34 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.737 seconds]
+
+Component update sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m              [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m               [2m | [22m[36m29.37 kB[39m[2m | [22m
+[32mchunk-WOM5NYQ4.js[39m  [2m | [22m[2m-[22m                  [2m | [22m [36m5.71 kB[39m[2m | [22m
+[32mchunk-XS3VJILW.js[39m  [2m | [22m[2m-[22m                  [2m | [22m [36m1.06 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m              [2m | [22m[1mRaw size[22m
+[32mchunk-MV5UP6EL.js[39m  [2m | [22m[2memployees-component[22m[2m | [22m[36m36.85 kB[39m[2m | [22m
+[32mchunk-7EVR5X6S.js[39m  [2m | [22m[2mrequests-component[22m [2m | [22m[36m33.71 kB[39m[2m | [22m
+[32mchunk-73JKS72C.js[39m  [2m | [22m[2mreports-component[22m  [2m | [22m[36m29.95 kB[39m[2m | [22m
+[32mchunk-B5RK7VMC.js[39m  [2m | [22m[2mdashboard-component[22m[2m | [22m[36m27.48 kB[39m[2m | [22m
+[32mchunk-6XHMWZ3J.js[39m  [2m | [22m[2msalary-component[22m   [2m | [22m[36m16.00 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.870 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m              [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m               [2m | [22m[36m29.37 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m              [2m | [22m[1mRaw size[22m
+[32mchunk-2IPNVBQ2.js[39m  [2m | [22m[2mdashboard-component[22m[2m | [22m[36m27.49 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.826 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.288 seconds]
+
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                        [2m | [22m [1mRaw size[22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m                    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                         [2m | [22m [36m29.37 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                       [2m | [22m [36m11.36 kB[39m[2m | [22m
+[32mchunk-WOM5NYQ4.js[39m  [2m | [22m[2m-[22m                            [2m | [22m  [36m5.71 kB[39m[2m | [22m
+[32mchunk-XS3VJILW.js[39m  [2m | [22m[2m-[22m                            [2m | [22m  [36m1.06 kB[39m[2m | [22m
+[32mchunk-VUJOFXKG.js[39m  [2m | [22m[2m-[22m                            [2m | [22m[36m938 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m                [2m | [22m[1m138.21 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                        [2m | [22m [1mRaw size[22m
+[32mchunk-MV5UP6EL.js[39m  [2m | [22m[2memployees-component[22m          [2m | [22m [36m36.85 kB[39m[2m | [22m
+[32mchunk-3B5PDCPY.js[39m  [2m | [22m[2mrequests-component[22m           [2m | [22m [36m34.14 kB[39m[2m | [22m
+[32mchunk-73JKS72C.js[39m  [2m | [22m[2mreports-component[22m            [2m | [22m [36m29.95 kB[39m[2m | [22m
+[32mchunk-I2OCXJFE.js[39m  [2m | [22m[2mfailed-repayment-component[22m   [2m | [22m [36m29.88 kB[39m[2m | [22m
+[32mchunk-Q53KAOUO.js[39m  [2m | [22m[2mfailed-disbursement-component[22m[2m | [22m [36m29.64 kB[39m[2m | [22m
+[32mchunk-2IPNVBQ2.js[39m  [2m | [22m[2mdashboard-component[22m          [2m | [22m [36m27.49 kB[39m[2m | [22m
+[32mchunk-6XHMWZ3J.js[39m  [2m | [22m[2msalary-component[22m             [2m | [22m [36m16.00 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.215 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m            [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m             [2m | [22m[36m29.37 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m            [2m | [22m[1mRaw size[22m
+[32mchunk-PSQF77VK.js[39m  [2m | [22m[2mreports-component[22m[2m | [22m[36m40.21 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.362 seconds]
+
+Page reload sent to client(s).
