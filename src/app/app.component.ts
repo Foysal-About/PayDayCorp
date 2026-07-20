@@ -30,6 +30,15 @@ import { ToastContainerComponent } from './components/toast/toast-container.comp
       min-height: 100vh;
       overflow-y: auto;
     }
+    @media (max-width: 900px) {
+      .app-shell {
+        display: block;
+      }
+      .main {
+        margin-left: 0;
+        padding-bottom: 76px;
+      }
+    }
   `]
 })
 export class AppComponent {}
