@@ -11,7 +11,7 @@ import { PdlDataService } from '../../services/pdl-data.service';
     <div class="topbar">
       <div>
         <div class="topbar-title">Dashboard</div>
-        <div class="topbar-sub">Pay Day Loan Overview — Rahman Corporation Ltd.</div>
+        <div class="topbar-sub">Bank admin view for Rahman Corporation Ltd. salary advance operations</div>
       </div>
       <div class="topbar-actions">
         <span style="font-size:12px;color:var(--text3);font-family:var(--mono)">Last sync: 2 mins ago</span>
@@ -102,7 +102,7 @@ import { PdlDataService } from '../../services/pdl-data.service';
             @for (bar of monthBars; track bar.month) {
               <div class="bar-col">
                 <div class="bar-fill" [style.height]="bar.height+'px'" [style.background]="bar.color" [style.opacity]="bar.opacity"></div>
-                <span class="bar-label" [style.color]="bar.active ? '#059669' : 'var(--text3)'" [style.fontWeight]="bar.active ? '600' : '400'">{{ bar.month }}</span>
+                <span class="bar-label" [style.color]="bar.active ? 'var(--accent)' : 'var(--text3)'" [style.fontWeight]="bar.active ? '700' : '500'">{{ bar.month }}</span>
               </div>
             }
           </div>
@@ -153,18 +153,18 @@ export class DashboardComponent {
   }
 
   deptBars = [
-    { label: 'Engineering', pct: 72, color: '#2563eb', val: '৳3,82,000' },
-    { label: 'Sales', pct: 55, color: '#7c3aed', val: '৳2,94,000' },
-    { label: 'HR', pct: 30, color: '#059669', val: '৳1,60,000' },
-    { label: 'Finance', pct: 22, color: '#b45309', val: '৳1,14,000' },
-    { label: 'Operations', pct: 15, color: '#dc2626', val: '৳80,000' },
+    { label: 'Engineering', pct: 72, color: '#176b55', val: '৳3,82,000' },
+    { label: 'Sales', pct: 55, color: '#21a67a', val: '৳2,94,000' },
+    { label: 'HR', pct: 30, color: '#2563eb', val: '৳1,60,000' },
+    { label: 'Finance', pct: 22, color: '#92400e', val: '৳1,14,000' },
+    { label: 'Operations', pct: 15, color: '#991b1b', val: '৳80,000' },
   ];
   monthBars = [
-    { month: 'Jan', height: 55, color: '#2563eb', opacity: '0.45', active: false },
-    { month: 'Feb', height: 62, color: '#2563eb', opacity: '0.55', active: false },
-    { month: 'Mar', height: 70, color: '#2563eb', opacity: '0.65', active: false },
-    { month: 'Apr', height: 78, color: '#2563eb', opacity: '0.75', active: false },
-    { month: 'May', height: 88, color: '#2563eb', opacity: '0.88', active: false },
-    { month: 'Jun', height: 100, color: '#059669', opacity: '1', active: true },
+    { month: 'Jan', height: 55, color: '#21a67a', opacity: '0.35', active: false },
+    { month: 'Feb', height: 62, color: '#21a67a', opacity: '0.45', active: false },
+    { month: 'Mar', height: 70, color: '#21a67a', opacity: '0.58', active: false },
+    { month: 'Apr', height: 78, color: '#21a67a', opacity: '0.7', active: false },
+    { month: 'May', height: 88, color: '#21a67a', opacity: '0.84', active: false },
+    { month: 'Jun', height: 100, color: '#176b55', opacity: '1', active: true },
   ];
 }
